@@ -11,9 +11,11 @@ const MainContainer = () => {
 
   const { original_title, overview, id } = mainMovie;
   return (
-    <div className="pt-[30%] bg-black  md:pt-0">
-      <VideoTitle original_title={original_title} overview={overview} />
-      <VideoBackground movieId={id} />
+    <div className=" -mt-32 pl-15 ">
+      <div className="pt-[30%] bg-black md:pt-0">
+        <VideoTitle original_title={original_title} overview={overview} />
+        <VideoBackground movieId={id} />
+      </div>
     </div>
   );
 };
