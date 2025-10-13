@@ -8,9 +8,19 @@ export const API_OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2N2FjYmZhNzg2MDM0MGZmZjljOTIxNDJiZjhjMDUwZCIsIm5iZiI6MTc1OTYxODQzOC4wMjU5OTk4LCJzdWIiOiI2OGUxYTU4NmY5YTBhN2VlNWEzNmRlNDEiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.gZTPPEQDHPwJTUuh7hjldL15GfVLq6SBPlwT5hLaPZc",
+    Authorization: "Bearer " + process.env.REACT_APP_TMDB_KEY,
   },
 };
 
+export const NETFLIX_BG_LOGO =
+  "https://assets.nflxext.com/ffe/siteui/vlv3/d482944d-eab4-4a64-89c9-a07a508a6e42/web/US-en-20250929-TRIFECTA-perspective_aacb0ca6-a123-4989-8138-ed5181752e30_large.jpg";
+
 export const IMG_CDN_URL = "https://image.tmdb.org/t/p/w500";
+
+export const SUPPORTED_LANGUAGES = [
+  { identifier: "en", name: "English" },
+  { identifier: "hindi", name: "Hindi" },
+  { identifier: "spanish", name: "Spanish" },
+];
+
+export const OPEN_AI_API_KEY = process.env.REACT_APP_OPENAI_KEY;

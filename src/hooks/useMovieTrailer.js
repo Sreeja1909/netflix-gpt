@@ -1,10 +1,12 @@
 import { API_OPTIONS } from "../utils/constants";
 import { useEffect } from "react";
 import { addTrailerVideo } from "../utils/moviesSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 const useMovieTrailer = (movieId) => {
   const dispatch = useDispatch();
-  const getMovieVideo = async () => {
+
+  const trailerVideo = useSelector((store) => store.movies.trailerVideo);
+  const getMovieVideos = async () => {
     const data = await fetch(
       "https://api.themoviedb.org/3/movie/" +
         movieId +
@@ -21,7 +23,7 @@ const useMovieTrailer = (movieId) => {
   };
 
   useEffect(() => {
-    getMovieVideo();
+    !trailerVideo && getMovieVideos();
   }, []);
 };
 export default useMovieTrailer;
